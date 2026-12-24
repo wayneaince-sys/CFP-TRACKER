@@ -1,76 +1,22 @@
-# CFP-TRACKER
-Poll
-# Big Sarge College Football Championship Playoffs Tracker
+# Big Sarge CFP Tracker | 2026 Vrbo Fiesta Bowl
 
-An interactive polling page for the College Football Playoff matchup between Miami Hurricanes and Indiana Hoosiers on January 19, 2025.
+Unzip the whole folder and open index.html. Keep assets beside it. No installation, hosted service or account is needed. Only the source links require internet access.
 
-## Features
+## Review notes
 
-- **Win Probability Analysis**: Data-driven predictions based on season stats, injuries, and key factors
-- **Interactive Voting**: Users can vote for their predicted winner
-- **Real-Time Results**: Animated bar chart showing live poll results
-- **Responsive Design**: Works on desktop, tablet, and mobile devices
-- **Vote Persistence**: Uses localStorage to remember votes and prevent duplicate voting
+This is a Dec. 24 snapshot. Check the official CFP availability report and refresh the moneyline before release. Expected starters are not game-day clearances. The estimate is the normalized moneyline, not a proprietary forecast or poll result.
 
-## Win Probability Breakdown
+Each browser stores one pick for this matchup. The chart shows only that pick, not a public tally. Local file storage depends on browser settings. When storage fails, the pick lasts until reload. For independent testing, use another browser profile. No votes are transmitted.
 
-### Miami Hurricanes (58%)
+## Reporting
 
-- Strong offensive efficiency: 34.2 PPG
-- Elite QB play with Cam Ward
-- Moderate playoff experience
-- Playing on neutral site
+- Matchup, prices, passing lines and availability roundup: https://www.koogaprops.com/college-football/fiesta-bowl
+- Miami totals: https://cfbstats.com/2026/team/415/index.html
+- Utah totals: https://cfbstats.com/2026/team/732/index.html
+- Quarterbacks: https://www.newsday.com/beta/sports/college/college-football/fiesta-bowl-miami-utah-s48363
+- Miami backs: https://www.local10.com/sports/local/2026/12/21/mario-cristobal-provides-injury-update-on-rbs-javian-mallory-mark-fletcher-jr-ahead-of-fiesta-bowl/
+- Utah running back: https://www.sltrib.com/sports/utah-utes/2026/12/19/utah-footballs-wayshawn-parker/
 
-### Indiana Hoosiers (42%)
+## Artwork
 
-- Outstanding defense: 15.8 PPG allowed
-- Impressive 11-1 record
-- High motivation as underdog
-- Less playoff experience
-
-## Live Demo
-
-Once deployed to GitHub Pages, your tracker will be available at:
-`https://YOUR-USERNAME.github.io/cfp-tracker/`
-
-## Deployment
-
-See <DEPLOYMENT-INSTRUCTIONS.md> for detailed setup guide.
-
-Quick start:
-
-1. Create new GitHub repository
-1. Upload `cfp-poll.html` and rename to `index.html`
-1. Enable GitHub Pages in Settings
-1. Access your live page!
-
-## Technical Details
-
-- **Pure HTML/CSS/JavaScript** - No dependencies required
-- **LocalStorage** - Client-side vote tracking
-- **Responsive Design** - Mobile-first approach
-- **Real-time Updates** - Polls localStorage every 3 seconds
-
-## Future Enhancements
-
-- Backend integration for cross-user vote sharing (Firebase, Supabase)
-- Multiple game tracking
-- Historical results archive
-- Social sharing buttons
-- Game day countdown timer
-
-## About Big Sarge
-
-Wayne “Big Sarge” is a retired U.S. Air Force Senior Master Sergeant, mental health advocate, author, and sports analyst. Follow the Breaking Ranks Blog at [big-sarge.blog](https://big-sarge.blog) for more content on mental health advocacy, NFL predictions, and cultural commentary.
-
-## License
-
-Free to use and modify. Created for the Breaking Ranks platform.
-
-## Contact
-
-For questions or suggestions about this tracker, visit [Breaking Ranks Books](https://breaking-ranks.com) or the Breaking Ranks Blog.
-
------
-
-**Go Canes! 🌪️ | Go Hoosiers! 🔴**
+Tank and F15 header images adapted from https://github.com/wayneaince-sys/big-sarge-nfl. Google Fonts Oswald and Russo One licenses are included. Team marks are their owners’ property, from https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png and https://a.espncdn.com/i/teamlogos/ncaa/500/254.png.
