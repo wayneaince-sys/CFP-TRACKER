@@ -101,14 +101,16 @@ header{font-size:14px;padding:20px 6px}
 </section>
 <section>
 <h2>Who wins the Fiesta Bowl?</h2>
-<div class="buttons"><button value="Miami">Vote Miami</button><button value="Utah">Vote Utah</button></div>
+<div class="tag">Big Sarge fan poll</div>
+<div class="buttons"><button value="Miami" disabled>Vote Miami</button><button value="Utah" disabled>Vote Utah</button></div>
 <div aria-live="polite">
-<div class="row result"><b class="m">Miami Hurricanes</b><output>0%</output></div>
+<div class="row result"><b class="m">Miami Hurricanes</b><output>Pending</output></div>
 <div class="track"><i id="Miami"></i></div>
-<div class="row result"><b class="u">Utah Utes</b><output>0%</output></div>
+<div class="row result"><b class="u">Utah Utes</b><output>Pending</output></div>
 <div class="track"><i class="red" id="Utah"></i></div>
-<p id="status">0 votes · One pick per browser. Results stay on this device.</p>
+<p id="status">Loading fan results…</p>
 </div>
+<small id="deadline">Voting closes Dec. 30 at 7:30 PM ET.</small>
 <noscript>Enable JavaScript to vote.</noscript>
 </section>
 </div>
@@ -162,38 +164,6 @@ header{font-size:14px;padding:20px 6px}
 </section>
 </main>
 <footer><b>BIG SARGE • CFP TRACKER</b> <div>Checked Dec. 24, 2026 · AI-generated header art from Big Sarge NFL</div></footer>
-<script>
-const key='big-sarge:fiesta:2026-12-30:miami-utah:v1';
-const buttons=[...document.querySelectorAll('button')];
-const statusLine=document.querySelector('#status');
-let pick=null, persistent=true;
-function readPick(){
-  try {
-    const value=localStorage.getItem(key);
-    return buttons.some(b=>b.value===value)?value:null;
-  } catch { persistent=false; return null; }
-}
-function show(value){
-  pick=value;
-  buttons.forEach((button,index)=>{
-    const selected=button.value===pick;
-    button.disabled=!!pick;
-    button.setAttribute('aria-pressed',String(selected));
-    const percent=selected?'100%':'0%';
-    document.getElementById(button.value).style.width=percent;
-    document.querySelectorAll('output')[index].textContent=percent;
-  });
-  statusLine.textContent=pick?'Your pick: '+pick+' · 1 vote · '+(persistent?'This browser only.':'This page only. Storage unavailable.'):
-    persistent?'0 votes · One pick per browser. Results stay on this device.':'0 votes · Storage unavailable. Picks last until reload.';
-}
-buttons.forEach(button=>button.onclick=()=>{
-  const saved=pick||readPick();
-  if(saved) return show(saved);
-  try {localStorage.setItem(key,button.value)} catch {persistent=false}
-  show(button.value);
-});
-window.addEventListener('storage',event=>{if(event.key===key||event.key===null) show(readPick())});
-show(readPick());
-</script>
+<script src="poll.js"></script>
 </body>
 </html>

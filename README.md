@@ -1,12 +1,12 @@
 # Big Sarge CFP Tracker | 2026 Vrbo Fiesta Bowl
 
-Unzip the whole folder and open index.html. Keep assets beside it. No installation, hosted service or account is needed. Only the source links require internet access.
+Review build: GitHub Pages frontend plus a Cloudflare Worker and D1 fan poll. Opening index.html directly previews the design with voting disabled. For a working local poll, see DEPLOY.md. Do not replace the live page until the Worker is provisioned and the public endpoint configured.
 
 ## Review notes
 
 This is a Dec. 24 snapshot. Check the official CFP availability report and refresh the moneyline before release. Expected starters are not game-day clearances. The estimate is the normalized moneyline, not a proprietary forecast or poll result.
 
-Each browser stores one pick for this matchup. The chart shows only that pick, not a public tally. Local file storage depends on browser settings. When storage fails, the pick lasts until reload. For independent testing, use another browser profile. No votes are transmitted.
+The chart reads shared totals from D1 every 15 seconds while visible. Each vote sends a random browser identifier and a team. D1 stores the poll-scoped hash and team, not the raw identifier or IP. The Worker uses the connecting IP for short-lived rate limiting. One stored browser identifier gets one counted pick, not a verified person. Clearing storage or switching devices can allow another vote. Old browser-only picks are not migrated. The market projection remains independent.
 
 ## Reporting
 

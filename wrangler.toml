@@ -1,0 +1,16 @@
+name = "big-sarge-fiesta-poll"
+main = "worker/poll.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "big-sarge-fiesta-2026"
+# Local emulator only. Set the real ID in wrangler.production.toml.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[ratelimits]]
+name = "VOTES"
+namespace_id = "26301207"
+simple = { limit = 30, period = 60 }
