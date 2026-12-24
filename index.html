@@ -8,7 +8,9 @@
 @font-face{font-family:Russo;src:url(assets/russoone.ttf)}
 @font-face{font-family:Oswald;src:url(assets/oswald.ttf)}
 *{box-sizing:border-box}
-:root{--tan:#cbb27a;--bone:#ece6d6;--line:#cbb27a44;--mia:#ff914c;--uta:#ff7572}
+:root{--tan:#cbb27a;--bone:#ece6d6;--line:#cbb27a44;--orange:#f47321;--green:#005030;--red:#be0000;--black:#000;--mia:#ffab75;--uta:#ff9898}
+.m,.team:first-child,button[value="Miami"]{--base:var(--green);--stripe:var(--orange)}
+.u,.team:last-child,button[value="Utah"]{--base:var(--red);--stripe:var(--black)}
 body{margin:0;background:linear-gradient(135deg,#171b12,#20261a 48%,#39472b) fixed;color:var(--bone);font:16px/1.5 Arial,sans-serif}
 main,nav,footer{width:min(1100px,93%);margin:auto}
 nav,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -24,7 +26,8 @@ h1{font:clamp(32px,4.2vw,58px) Russo;text-shadow:2px 2px #806637,0 3px 14px #111
 .team:last-child{flex-direction:row-reverse;text-align:left}
 img{width:100px;height:96px;object-fit:contain;filter:drop-shadow(0 0 2px white)}
 .name{font:clamp(26px,3.4vw,44px) Russo;text-transform:uppercase}
-.name span{font:0.59em Oswald;vertical-align:middle}
+.name span{font:0.59em Oswald;vertical-align:middle;color:white}
+.team>div{background:var(--base);color:white;border-bottom:5px solid var(--stripe);padding:6px clamp(8px,1.6vw,24px) 9px;text-align:center;text-shadow:none;min-width:clamp(130px,18vw,220px)}
 .vs{font:italic 30px Oswald;color:var(--tan)}
 .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:22px}
 section{background:#20261af2;border:1px solid var(--line);border-top:3px solid var(--tan);padding:22px 26px;border-radius:5px}
@@ -33,7 +36,7 @@ h3{color:var(--tan);margin:16px 0 5px}
 .injuries{margin-top:22px}
 .injuries .grid{margin-top:0}
 .injuries h2{margin-bottom:4px}
-.injuries h3{border-bottom:1px solid var(--line);padding-bottom:7px}
+h3.m,h3.u{color:white;background:var(--base);border-left:8px solid var(--stripe);padding:7px 12px}
 .injuries strong{color:var(--bone)}
 p,details,footer{color:#d8dacd;font-size:15px}
 p{margin-top:10px}
@@ -41,12 +44,11 @@ p{margin-top:10px}
 .m{color:var(--mia)}.u{color:var(--uta)}
 .track{background:#454e39;overflow:hidden;height:10px;border-radius:2px;display:flex}
 .split{height:18px;gap:3px;margin:6px 0 14px}
-.track i{display:block;width:0;transition:width .45s;background:var(--mia)}
-.track .red{background:var(--uta)}
+.track i{display:block;width:0;transition:width .45s;background:var(--orange);box-shadow:inset 0 -3px var(--green)}
+.track .red{background:var(--red);box-shadow:inset 0 -3px var(--black),inset 0 1px #fff9}
 summary{cursor:pointer;width:fit-content;margin-top:12px;font-weight:bold}
 .buttons{display:flex;gap:12px;margin:18px 0}
-button{border:1px solid #ffffff48;cursor:pointer;background:#9b420d;color:white;flex:1;padding:11px 0;border-radius:4px}
-button+button{background:#a21d2a}
+button{border:1px solid #ffffff66;cursor:pointer;background:var(--base);box-shadow:inset 0 -5px var(--stripe);color:white;flex:1;padding:10px 0 14px;border-radius:4px}
 button:hover:enabled{filter:brightness(1.2)}
 button:disabled{opacity:.55;cursor:default}
 button[aria-pressed=true]{outline:2px solid var(--tan);opacity:1}
@@ -54,6 +56,7 @@ button[aria-pressed=true]{outline:2px solid var(--tan);opacity:1}
 table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
 td,th{padding:9px 0;border-bottom:1px solid var(--line)}
 th{font:17px Oswald;text-transform:uppercase}
+th.m,th.u{background:var(--base);color:white;box-shadow:inset 0 -4px var(--stripe);padding-inline:8px}
 td:nth-child(2){color:#d8dacd;font-size:14px}
 td:first-child,th:first-child{text-align:left}
 td:last-child,th:last-child{text-align:right}
@@ -89,7 +92,7 @@ header{font-size:14px;padding:20px 6px}
 <div class="grid">
 <section>
 <h2>Win probability</h2>
-<div class="row tag"><b>Miami</b><b>Utah</b></div>
+<div class="row tag"><b class="m">Miami</b><b class="u">Utah</b></div>
 <div class="row prob"><div class="m">52%</div><div class="u">48%</div></div>
 <div class="track split"><i style="width:52%"></i><i class="red" style="width:48%"></i></div>
 <p>Miami throws for 326 yards a game. Utah has picked off 16 passes. Can the Utes get one against a quarterback who’s thrown just four interceptions in 478 attempts?</p>
@@ -100,9 +103,9 @@ header{font-size:14px;padding:20px 6px}
 <h2>Who wins the Fiesta Bowl?</h2>
 <div class="buttons"><button value="Miami">Vote Miami</button><button value="Utah">Vote Utah</button></div>
 <div aria-live="polite">
-<div class="row result"><b>Miami Hurricanes</b><output>0%</output></div>
+<div class="row result"><b class="m">Miami Hurricanes</b><output>0%</output></div>
 <div class="track"><i id="Miami"></i></div>
-<div class="row result"><b>Utah Utes</b><output>0%</output></div>
+<div class="row result"><b class="u">Utah Utes</b><output>0%</output></div>
 <div class="track"><i class="red" id="Utah"></i></div>
 <p id="status">0 votes · One pick per browser. Results stay on this device.</p>
 </div>
@@ -129,10 +132,10 @@ header{font-size:14px;padding:20px 6px}
 <section>
 <h2>Quarterbacks</h2>
 <small>Expected starters · Dec. 24, 2026</small>
-<h3>Miami • Darian Mensah</h3>
+<h3 class="m">Miami • Darian Mensah</h3>
 <p>4,330 passing yards · 38 TD · 4 INT</p>
 <p>Mensah completed 365 of 478 passes (76.4%).</p>
-<h3>Utah • Devon Dampier</h3>
+<h3 class="u">Utah • Devon Dampier</h3>
 <p>3,329 passing yards · 33 TD · 9 INT</p>
 <p>Dampier added 767 yards on the ground. That gives him 4,096 total yards.</p>
 <p><a href="https://www.newsday.com/beta/sports/college/college-football/fiesta-bowl-miami-utah-s48363">AP quarterback preview</a> · <a href="https://www.koogaprops.com/college-football/fiesta-bowl">Player stats and injury roundup</a></p>
