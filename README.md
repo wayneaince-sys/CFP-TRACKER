@@ -1,6 +1,6 @@
 # Big Sarge CFP Tracker | 2026 Vrbo Fiesta Bowl
 
-Review build: GitHub Pages frontend plus a Cloudflare Worker and D1 fan poll. Opening index.html directly previews the design with voting disabled. For a working local poll, see DEPLOY.md. Do not replace the live page until the Worker is provisioned and the public endpoint configured.
+GitHub Pages frontend plus a Cloudflare Worker and D1 fan poll. Opening index.html directly previews the design with voting disabled. For a working local poll, see DEPLOY.md. The public tally is at https://big-sarge-fiesta-poll.big-sarge-polls.workers.dev/v1/fiesta-2026.
 
 ## Review notes
 

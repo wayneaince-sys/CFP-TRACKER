@@ -1,6 +1,6 @@
 (() => {
   // Set only the public Worker origin after provisioning. Never embed credentials.
-  const production = '';
+  const production = 'https://big-sarge-fiesta-poll.big-sarge-polls.workers.dev';
   const local = ['127.0.0.1','localhost'].includes(location.hostname);
   const origin = local ? 'http://' + location.hostname + ':8787' : production;
   const status = document.querySelector('#status');
